@@ -40,6 +40,7 @@ import asyncio
 import aiohttp
 from myviolet import VioletClient
 
+
 async def main() -> None:
     async with aiohttp.ClientSession() as session:
         async with VioletClient(
@@ -56,6 +57,7 @@ async def main() -> None:
             if snapshot.pump is not None and snapshot.pump.state.is_on:
                 print(f"Pump running for {snapshot.pump.runtime}")
 
+
 asyncio.run(main())
 ```
 
@@ -66,7 +68,7 @@ async with VioletClient(session, host="violet.local", username="admin", password
     await client.control.pump("ON", speed=2)
     await client.control.heater("AUTO")
     await client.control.dosing("CL", "ON", duration=60)
-    await client.targets.set_ph(7.2)                 # validates 6.8-7.8 range
+    await client.targets.set_ph(7.2)  # validates 6.8-7.8 range
     await client.control.cover_open(acknowledge_unsafe=True)
 ```
 
