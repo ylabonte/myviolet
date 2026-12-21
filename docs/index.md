@@ -23,6 +23,7 @@ import asyncio
 import aiohttp
 from myviolet import VioletClient
 
+
 async def main() -> None:
     async with aiohttp.ClientSession() as session:
         async with VioletClient(
@@ -38,6 +39,7 @@ async def main() -> None:
                 print(f"ORP: {snapshot.water_chemistry.orp.value} mV")
             if snapshot.pump is not None and snapshot.pump.state.is_on:
                 print(f"Pump running for {snapshot.pump.runtime}")
+
 
 asyncio.run(main())
 ```
